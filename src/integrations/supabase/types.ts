@@ -30,6 +30,7 @@ export type Database = {
           synced_at: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           article_created_at?: string | null
           article_updated_at?: string | null
@@ -72,6 +73,7 @@ export type Database = {
           list_offset: number
           next_allowed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           consecutive_429?: number
           id: number
@@ -109,6 +111,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           content: string
@@ -162,6 +165,7 @@ export type Database = {
           storage_path: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           confidence?: string | null
@@ -205,6 +209,7 @@ export type Database = {
           name: string
           secret: string
         }
+        ComputedFields: never
         Insert: {
           name: string
           secret: string
@@ -222,6 +227,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           stripe_customer_id?: string | null
@@ -247,6 +253,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_name?: string | null
@@ -276,6 +283,7 @@ export type Database = {
           product_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -305,6 +313,7 @@ export type Database = {
           valid_from: string | null
           valid_to: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           flyer_url?: string | null
@@ -349,6 +358,7 @@ export type Database = {
           user_canonical: string | null
           verdict: string | null
         }
+        ComputedFields: never
         Insert: {
           coverage_state?: string | null
           google_canonical?: string | null
@@ -395,6 +405,7 @@ export type Database = {
           total_updated: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           batch_size?: number
           created_at?: string
@@ -457,6 +468,7 @@ export type Database = {
           updated_at: string
           variant: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_store_ids?: string[] | null
           availability?: string | null
@@ -534,6 +546,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           approved_count?: number | null
           created_at?: string
@@ -581,6 +594,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -621,6 +635,7 @@ export type Database = {
           store_note: string | null
           substituted_name: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           estimated_price?: number | null
@@ -675,6 +690,7 @@ export type Database = {
           order_id: string
           order_item_id: string | null
         }
+        ComputedFields: never
         Insert: {
           changed_by?: string | null
           created_at?: string
@@ -745,6 +761,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           authorized_amount?: number | null
           convenience_fee?: number | null
@@ -829,6 +846,7 @@ export type Database = {
           product_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -885,6 +903,7 @@ export type Database = {
           store_id: string
           subcategory: string | null
         }
+        ComputedFields: never
         Insert: {
           category: Database["public"]["Enums"]["product_category"]
           created_at?: string
@@ -949,6 +968,7 @@ export type Database = {
           sms_opt_in: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           age_verified_at?: string | null
@@ -990,6 +1010,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           button_link?: string | null
           button_text?: string | null
@@ -1025,6 +1046,7 @@ export type Database = {
           promo_code_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           discount_amount: number
@@ -1067,6 +1089,7 @@ export type Database = {
           updated_at: string
           use_count: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1116,6 +1139,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -1161,6 +1185,7 @@ export type Database = {
           updated_at: string
           weekday: number
         }
+        ComputedFields: never
         Insert: {
           close_time?: string
           created_at?: string
@@ -1207,6 +1232,7 @@ export type Database = {
           reviews_count: number | null
           slug: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           created_at?: string
@@ -1255,6 +1281,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           city?: string
@@ -1294,6 +1321,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1313,7 +1341,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      confirm_age_19_plus: { Args: never; Returns: string }
+      confirm_age_19_plus: { Args: Record<PropertyKey, never>; Returns: string }
       discard_unpaid_orders: { Args: { _order_ids: string[] }; Returns: number }
       finalize_order_payment: {
         Args: { _order_ids: string[]; _payment_intent_id: string }
@@ -1321,7 +1349,7 @@ export type Database = {
       }
       get_dashboard_overview: { Args: { _days?: number }; Returns: Json }
       get_inventory_overview: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           category: string
           description: string
@@ -1355,7 +1383,7 @@ export type Database = {
         }[]
       }
       get_product_catalog_groups: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           category: string
           description: string
@@ -1387,7 +1415,7 @@ export type Database = {
         }[]
       }
       get_seo_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           total: number
           with_seo: number
@@ -1400,7 +1428,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      refresh_public_catalog_groups: { Args: never; Returns: undefined }
+      refresh_public_catalog_groups: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       validate_promo_code: {
         Args: { _code: string; _order_amount: number }
         Returns: {
