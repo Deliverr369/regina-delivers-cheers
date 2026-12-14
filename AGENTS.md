@@ -1,1 +1,2 @@
 - Checkout rules (prices incl. all size prices, Regina-time store hours, fees) must be identical in validate-checkout and create-payment-intent — drift between them blocked real customers.
+- Driver access goes only through the `get_driver_orders`, `driver_set_order_status` and `driver_set_receipt_amount` database functions; never give the driver role a policy on `orders` — row policies would expose totals and fees.

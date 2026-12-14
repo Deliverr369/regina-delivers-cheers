@@ -35,3 +35,4 @@
 - [x] Blog + BabyLoveGrowth articles live (2026-10-26): published to deliverr.ca; blog list shows 66 cards including every synced article; article pages checked live for heading, canonical, body, table, images and structured data with no page errors.
 - [x] Blog sitemap refreshed (2026-10-26): added abv-vs-proof, free-delivery-over-50, hard-seltzer-vs-beer, mocktail-recipes-easy, party-alcohol-amounts, then republished.
 - [ ] Resubmit the sitemap to Google Search Console once this publish has landed — waiting on the deploy to finish.
+- [x] Driver page (2026-12-14): /driver with its own sign-in, current orders only, no prices except Pay at the door amount; driver can mark on the way/delivered and enter the purchase amount; Dashboard → Drivers creates driver logins.

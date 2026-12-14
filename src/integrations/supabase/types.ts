@@ -742,6 +742,7 @@ export type Database = {
           delivery_type: string
           delivery_window: string | null
           discount_amount: number
+          driver_receipt_amount: number | null
           estimated_subtotal: number | null
           estimated_total: number | null
           final_confirmed_at: string | null
@@ -775,6 +776,7 @@ export type Database = {
           delivery_type?: string
           delivery_window?: string | null
           discount_amount?: number
+          driver_receipt_amount?: number | null
           estimated_subtotal?: number | null
           estimated_total?: number | null
           final_confirmed_at?: string | null
@@ -807,6 +809,7 @@ export type Database = {
           delivery_type?: string
           delivery_window?: string | null
           discount_amount?: number
+          driver_receipt_amount?: number | null
           estimated_subtotal?: number | null
           estimated_total?: number | null
           final_confirmed_at?: string | null
@@ -1343,11 +1346,45 @@ export type Database = {
     Functions: {
       confirm_age_19_plus: { Args: Record<PropertyKey, never>; Returns: string }
       discard_unpaid_orders: { Args: { _order_ids: string[] }; Returns: number }
+      driver_set_order_status: {
+        Args: {
+          _order_id: string
+          _status: Database["public"]["Enums"]["order_status"]
+        }
+        Returns: undefined
+      }
+      driver_set_receipt_amount: {
+        Args: { _amount: number; _order_id: string }
+        Returns: undefined
+      }
       finalize_order_payment: {
         Args: { _order_ids: string[]; _payment_intent_id: string }
         Returns: number
       }
       get_dashboard_overview: { Args: { _days?: number }; Returns: Json }
+      get_driver_orders: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          amount_to_collect: number
+          created_at: string
+          customer_name: string
+          customer_phone: string
+          delivery_address: string
+          delivery_city: string
+          delivery_instructions: string
+          delivery_postal_code: string
+          delivery_scheduled_at: string
+          delivery_type: string
+          delivery_window: string
+          id: string
+          items: Json
+          payment_method: string
+          receipt_amount: number
+          status: Database["public"]["Enums"]["order_status"]
+          store_address: string
+          store_name: string
+        }[]
+      }
       get_inventory_overview: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -1446,7 +1483,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "moderator" | "user"
+      app_role: "admin" | "moderator" | "user" | "driver"
       order_status:
         | "pending"
         | "confirmed"
@@ -1591,7 +1628,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "moderator", "user"],
+      app_role: ["admin", "moderator", "user", "driver"],
       order_status: [
         "pending",
         "confirmed",

@@ -36,6 +36,7 @@ interface Order {
   delivery_type?: string | null;
   delivery_scheduled_at?: string | null;
   delivery_window?: string | null;
+  driver_receipt_amount?: number | null;
   store_id: string | null;
   stores?: { id: string; name: string } | null;
 }
@@ -572,6 +573,11 @@ const DashboardOrders = () => {
                             : ""}
                           {order.payment_status || "pending"}
                         </p>
+                        {order.driver_receipt_amount != null && (
+                          <p className="text-[11px] font-medium text-primary">
+                            Driver purchase ${Number(order.driver_receipt_amount).toFixed(2)}
+                          </p>
+                        )}
                       </div>
                     </div>
 

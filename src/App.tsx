@@ -89,6 +89,8 @@ const DashboardPushTest = lazyWithReload(() => import("./pages/dashboard/Dashboa
 const DashboardSmsLog = lazyWithReload(() => import("./pages/dashboard/DashboardSmsLog"), "DashboardSmsLog");
 const DashboardSearchConsole = lazyWithReload(() => import("./pages/dashboard/DashboardSearchConsole"), "DashboardSearchConsole");
 const DashboardBlog = lazyWithReload(() => import("./pages/dashboard/DashboardBlog"), "DashboardBlog");
+const DashboardDrivers = lazyWithReload(() => import("./pages/dashboard/DashboardDrivers"), "DashboardDrivers");
+const DriverOrders = lazyWithReload(() => import("./pages/DriverOrders"), "DriverOrders");
 const DashboardSecurity = lazyWithReload(() => import("./pages/dashboard/DashboardSecurity"), "DashboardSecurity");
 
 const queryClient = new QueryClient({
@@ -210,7 +212,10 @@ const App = () => (
                   <Route path="search-console" element={<DashboardSearchConsole />} />
                   <Route path="blog" element={<DashboardBlog />} />
                   <Route path="security" element={<DashboardSecurity />} />
+                  <Route path="drivers" element={<DashboardDrivers />} />
                 </Route>
+
+                <Route path="/driver" element={<DriverOrders />} />
 
                 <Route path="*" element={<NotFound />} />
               </Routes>

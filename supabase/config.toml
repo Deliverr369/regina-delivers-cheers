@@ -32,3 +32,6 @@ verify_jwt = false
 
 [functions.blg-sync]
 verify_jwt = false
+
+[functions.create-driver]
+verify_jwt = false

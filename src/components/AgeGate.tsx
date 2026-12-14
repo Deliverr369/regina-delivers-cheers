@@ -10,7 +10,7 @@ const AgeGate = () => {
 
   useEffect(() => {
     // Don't show the age gate on admin dashboard routes
-    if (typeof window !== "undefined" && window.location.pathname.startsWith("/dashboard")) return;
+    if (typeof window !== "undefined" && /^\/(dashboard|driver)/.test(window.location.pathname)) return;
     if (!hasVerifiedAge()) setOpen(true);
   }, []);
 

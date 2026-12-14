@@ -65,7 +65,9 @@ export function ConfirmFinalPriceDrawer({ orderId, open, onOpenChange, onCapture
     const estReceipt =
       o.final_subtotal != null
         ? Number(o.final_subtotal)
-        : Number(o.estimated_subtotal ?? o.subtotal);
+        : (o as any).driver_receipt_amount != null
+          ? Number((o as any).driver_receipt_amount) // amount the driver entered on the driver page
+          : Number(o.estimated_subtotal ?? o.subtotal);
     setReceipt(estReceipt.toFixed(2));
     setLoading(false);
   };

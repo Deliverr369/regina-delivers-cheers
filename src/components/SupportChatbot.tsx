@@ -201,6 +201,8 @@ const SupportChatbot = () => {
   };
 
   const showOrderIdPrompt = mode === "order_status" && !orderId;
+  if (pathname.startsWith("/driver")) return null;
+
   return (
     <>
       {/* Floating button */}
