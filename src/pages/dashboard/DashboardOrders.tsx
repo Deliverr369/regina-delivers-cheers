@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { ShoppingCart, Search, Filter, DollarSign, ArrowRight, CalendarClock, Clock, CheckCircle2, ShoppingBasket, Truck, PackageCheck, XCircle, Radio, Store as StoreIcon, ChevronDown, ChevronUp, Package } from "lucide-react";
+import { ShoppingCart, Search, Filter, DollarSign, ArrowRight, CalendarClock, Clock, CheckCircle2, ShoppingBasket, Truck, PackageCheck, XCircle, Radio, Store as StoreIcon, ChevronDown, ChevronUp, Package, UserRound, Phone, MapPin, ExternalLink } from "lucide-react";
 import type { Database } from "@/integrations/supabase/types";
 import { Button } from "@/components/ui/button";
 import { ConfirmFinalPriceDrawer } from "@/components/dashboard/ConfirmFinalPriceDrawer";
@@ -25,6 +25,7 @@ interface Order {
   delivery_fee: number | null;
   delivery_address: string;
   delivery_city: string | null;
+  delivery_postal_code?: string | null;
   payment_method: string | null;
   created_at: string;
   payment_status: string | null;
@@ -43,6 +44,20 @@ interface StoreOption {
   id: string;
   name: string;
 }
+
+interface CustomerProfile {
+  id: string;
+  full_name: string | null;
+  phone: string | null;
+}
+
+const fullDeliveryAddress = (order: Pick<Order, "delivery_address" | "delivery_city" | "delivery_postal_code">) =>
+  [order.delivery_address, order.delivery_city, order.delivery_postal_code].filter(Boolean).join(", ");
+
+const googleMapsUrl = (order: Pick<Order, "delivery_address" | "delivery_city" | "delivery_postal_code">) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullDeliveryAddress(order))}`;
+
+const phoneHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
 interface OrderItem {
   id: string;
@@ -109,6 +124,8 @@ const PAYMENT_OPTIONS: { value: string; label: string }[] = [
 const DashboardOrders = () => {
   const { toast } = useToast();
   const [orders, setOrders] = useState<Order[]>([]);
+  const [customers, setCustomers] = useState<Record<string, CustomerProfile>>({});
+  const [customerOrderNumbers, setCustomerOrderNumbers] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("active");
@@ -154,9 +171,66 @@ const DashboardOrders = () => {
     if (error) {
       toast({ title: "Error", description: "Failed to fetch orders", variant: "destructive" });
     } else {
-      setOrders((data as unknown as Order[]) || []);
+      const fetchedOrders = (data as unknown as Order[]) || [];
+      setOrders(fetchedOrders);
+      void fetchCustomerDetails(fetchedOrders);
     }
     setLoading(false);
+  };
+
+  const fetchCustomerDetails = async (orderList: Order[]) => {
+    const userIds = Array.from(new Set(orderList.map((order) => order.user_id).filter(Boolean)));
+    if (userIds.length === 0) {
+      setCustomers({});
+      setCustomerOrderNumbers({});
+      return;
+    }
+
+    const profiles: Record<string, CustomerProfile> = {};
+    const idChunks = Array.from({ length: Math.ceil(userIds.length / 200) }, (_, index) =>
+      userIds.slice(index * 200, index * 200 + 200)
+    );
+
+    await Promise.all([
+      ...idChunks.map(async (ids) => {
+        const { data, error } = await supabase
+          .from("profiles")
+          .select("id, full_name, phone")
+          .in("id", ids);
+        if (error) {
+          console.error("Failed to fetch order customer profiles:", error);
+          return;
+        }
+        for (const profile of (data as CustomerProfile[]) || []) profiles[profile.id] = profile;
+      }),
+      (async () => {
+        const history: { id: string; user_id: string }[] = [];
+        for (let from = 0; ; from += 1000) {
+          const { data, error } = await supabase
+            .from("orders")
+            .select("id, user_id")
+            .order("created_at", { ascending: true })
+            .order("id", { ascending: true })
+            .range(from, from + 999);
+          if (error) {
+            console.error("Failed to fetch customer order history:", error);
+            return;
+          }
+          history.push(...((data as { id: string; user_id: string }[]) || []));
+          if (!data || data.length < 1000) break;
+        }
+
+        const seenByCustomer: Record<string, number> = {};
+        const orderNumbers: Record<string, number> = {};
+        for (const order of history) {
+          seenByCustomer[order.user_id] = (seenByCustomer[order.user_id] || 0) + 1;
+          orderNumbers[order.id] = seenByCustomer[order.user_id];
+        }
+        setCustomerOrderNumbers(orderNumbers);
+      })(),
+    ]);
+
+    setCustomers(profiles);
   };
 
   const fetchStores = async () => {
@@ -371,6 +445,9 @@ const DashboardOrders = () => {
                 const status = (order.status || "pending") as OrderStatus;
                 const next = nextStatus(status);
                 const StatusIcon = statusIcon[status as keyof typeof statusIcon] || Clock;
+                const customer = customers[order.user_id];
+                const customerOrderNumber = customerOrderNumbers[order.id];
+                const address = fullDeliveryAddress(order);
                 return (
                   <div
                     key={order.id}
@@ -440,10 +517,44 @@ const DashboardOrders = () => {
                             {order.payment_method === "cod" ? "Pay at the door" : "Card"}
                           </Badge>
                         </div>
-                        <p className="text-sm text-muted-foreground mt-1.5 truncate">
-                          {order.delivery_address}{order.delivery_city ? `, ${order.delivery_city}` : ""}
-                        </p>
-                        <p className="text-xs text-muted-foreground mt-0.5">
+                        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
+                          <p className="flex items-center gap-1.5 font-medium text-foreground">
+                            <UserRound className="h-4 w-4 shrink-0 text-muted-foreground" />
+                            <span>{customer?.full_name || "Customer"}</span>
+                            {customerOrderNumber && (
+                              <span className="text-xs font-normal text-muted-foreground">
+                                · Customer order #{customerOrderNumber}
+                              </span>
+                            )}
+                          </p>
+                          {customer?.phone ? (
+                            <a
+                              href={phoneHref(customer.phone)}
+                              className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                              aria-label={`Call ${customer.full_name || "customer"} at ${customer.phone}`}
+                              onClick={(event) => event.stopPropagation()}
+                            >
+                              <Phone className="h-4 w-4 shrink-0" />
+                              {customer.phone}
+                            </a>
+                          ) : (
+                            <span className="text-xs text-muted-foreground">No phone number</span>
+                          )}
+                        </div>
+                        <a
+                          href={googleMapsUrl(order)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-1.5 inline-flex max-w-full items-start gap-1.5 text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                          aria-label={`Open delivery address in Google Maps: ${address}`}
+                          title="Open delivery address in Google Maps"
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+                          <span>{address}</span>
+                          <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                        </a>
+                        <p className="text-xs text-muted-foreground mt-1">
                           Placed {new Date(order.created_at).toLocaleString()}
                         </p>
                       </div>
@@ -694,8 +805,18 @@ const SplitGroupDrawer = ({ intentId, orders, onOpenChange }: SplitGroupDrawerPr
                 <div className="px-1 mt-1">
                   <OrderTimeline status={status} />
                 </div>
-                <div className="flex items-center justify-between mt-2 pt-2 border-t border-border/60 text-[11px] text-muted-foreground">
-                  <span>{o.delivery_address}{o.delivery_city ? `, ${o.delivery_city}` : ""}</span>
+                <div className="flex items-center justify-between gap-3 mt-2 pt-2 border-t border-border/60 text-[11px] text-muted-foreground">
+                  <a
+                    href={googleMapsUrl(o)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-start gap-1 text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                    aria-label={`Open delivery address in Google Maps: ${fullDeliveryAddress(o)}`}
+                  >
+                    <MapPin className="h-3.5 w-3.5 shrink-0" />
+                    <span>{fullDeliveryAddress(o)}</span>
+                    <ExternalLink className="h-3 w-3 shrink-0" />
+                  </a>
                   <Badge
                     variant="outline"
                     className={`text-[10px] capitalize ${

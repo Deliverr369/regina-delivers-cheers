@@ -7,6 +7,7 @@
 
 
 ## New tasks
+- [x] Add customer name, lifetime order number, tap-to-call phone, and Google Maps address links to dashboard orders — verified with real orders, mobile layout, and a live Google Maps popup
 - [x] Improve Google rankings toward #1 — added weekly-deals page + redirects for old ranked URLs; user-side: Google Business Profile & reviews
 - [ ] GBP verification: waiting on user's Regina street address + postal code, then fetch options, user picks method, complete with PIN
 - [x] Fix page addresses: About, Stores, Products, Privacy, Terms, How It Works and store pages now point at deliverr.ca (published 2026-10-14)
