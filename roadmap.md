@@ -7,6 +7,7 @@
 
 
 ## New tasks
+- [x] Add a clearly marked driver test order without a card charge; verified Keyan can sign in and see #D3E01426 and its sample items. Published /driver sign-in page is available.
 - [x] Add customer name, lifetime order number, tap-to-call phone, and Google Maps address links to dashboard orders — verified with real orders, mobile layout, and a live Google Maps popup
 - [x] Improve Google rankings toward #1 — added weekly-deals page + redirects for old ranked URLs; user-side: Google Business Profile & reviews
 - [ ] GBP verification: waiting on user's Regina street address + postal code, then fetch options, user picks method, complete with PIN
