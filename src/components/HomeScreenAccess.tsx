@@ -22,8 +22,9 @@ export default function HomeScreenAccess({ driver = false }: { driver?: boolean 
       </summary>
       <div className="mt-3 space-y-2 text-sm text-muted-foreground">
         <p>Open <strong className="text-foreground">{driver ? "deliverr.ca/driver" : "deliverr.ca"}</strong> in your phone’s browser first.</p>
-        <p><strong className="text-foreground">iPhone:</strong> In Safari, tap Share → Add to Home Screen → Add. If offered, leave Open as Web App on.</p>
-        <p><strong className="text-foreground">Android:</strong> In Chrome, tap the ⋮ menu → Add to Home screen or Install app, then confirm.</p>
+        <p><strong className="text-foreground">Android shortcut:</strong> Open this page in regular Chrome (not Incognito or inside WhatsApp). Tap ⋮ → Add to Home screen → Create shortcut → Add, if those options are shown. Choose Create shortcut instead of Install app.</p>
+        <p><strong className="text-foreground">iPhone shortcut:</strong> Open this page in Safari. Tap Share → Add to Home Screen. If shown, turn Open as Web App off to save a browser shortcut, then tap Add.</p>
+        <p><strong className="text-foreground">“App cannot be installed”?</strong> Cancel the installation and use the shortcut steps above. If Chrome only offers Install, try opening the same link in your phone’s other browser and choosing Add page to → Home screen. The shortcut opens the live page; no app installation is needed.</p>
         <p>Name it <strong className="text-foreground">{driver ? "Deliverr Driver" : "Deliverr"}</strong>. Tap the new icon to open {driver ? "your driver page" : "Deliverr"}. Internet access is required{driver ? "; your driver login is still required" : ""}.</p>
       </div>
     </details>
