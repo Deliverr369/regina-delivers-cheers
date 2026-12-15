@@ -120,7 +120,7 @@ Deno.serve(async (req) => {
       if (payload.kind === "owner" && payload.to === "+13065394569" && payload.order_id) {
         const { data: order, error } = await admin
           .from("orders")
-          .select("id, total")
+          .select("id, total, delivery_address, delivery_city")
           .eq("id", payload.order_id)
           .maybeSingle();
         if (error || !order) {
@@ -142,11 +142,19 @@ Deno.serve(async (req) => {
             headers: { ...corsHeaders, "Content-Type": "application/json" },
           });
         }
-        const shortId = order.id.slice(0, 8).toUpperCase();
+        const { data: items } = await admin
+          .from("order_items")
+          .select("product_name, quantity")
+          .eq("order_id", order.id)
+          .order("created_at", { ascending: true });
+        const address = [order.delivery_address, order.delivery_city].filter(Boolean).join(", ");
+        const itemList = (items ?? [])
+          .map((i) => `${i.quantity ?? 1} x ${i.product_name}`)
+          .join(", ");
         payload = {
           ...payload,
-          title: "New order received",
-          body: `Order #${shortId} placed. Total: $${Number(order.total ?? 0).toFixed(2)}. Check the dashboard.`,
+          title: "",
+          body: `Alert:\nAddress: ${address || "-"}\nItems: ${itemList || "-"}\nAmount: $${Number(order.total ?? 0).toFixed(2)}`,
         };
       } else if (payload.notification_id) {
         const { data: notification, error } = await admin
@@ -234,9 +242,12 @@ Deno.serve(async (req) => {
       );
     }
 
-    const text = `Deliverr: ${payload.title ? payload.title + " — " : ""}${payload.body}`
-      .replace(/\s+/g, " ")
-      .slice(0, 300);
+    // Owner new-order alerts keep their line breaks and only the three fields the owner asked for.
+    const text = payload.kind === "owner" && !payload.title
+      ? payload.body.slice(0, 1500)
+      : `Deliverr: ${payload.title ? payload.title + " — " : ""}${payload.body}`
+        .replace(/\s+/g, " ")
+        .slice(0, 300);
     messageText = text;
 
     const res = await fetch(`${GATEWAY_URL}/Messages.json`, {
