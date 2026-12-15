@@ -36,8 +36,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Deliverr" />
     <script>
-      // Select the driver app before the browser reads installation metadata.
-      if (location.pathname === "/driver" || location.pathname.startsWith("/driver/")) {
+      // Select the matching app before the browser reads installation metadata.
+      if (location.pathname === "/dashboard" || location.pathname.startsWith("/dashboard/")) {
+        document.querySelector('link[rel="manifest"]').setAttribute("href", "/admin-manifest.webmanifest");
+        document.querySelector('meta[name="apple-mobile-web-app-title"]').setAttribute("content", "Deliverr Admin");
+      } else if (location.pathname === "/driver" || location.pathname.startsWith("/driver/")) {
         document.querySelector('link[rel="manifest"]').setAttribute("href", "/driver-manifest.webmanifest");
         document.querySelector('meta[name="apple-mobile-web-app-title"]').setAttribute("content", "Deliverr Driver");
       }

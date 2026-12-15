@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useAdmin } from "@/hooks/useAdmin";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
+import HomeScreenAccess from "@/components/HomeScreenAccess";
 
 const DashboardLayout = () => {
   const navigate = useNavigate();
@@ -55,6 +56,9 @@ const DashboardLayout = () => {
             </div>
           </header>
           <main className="flex-1 p-4 md:p-6 lg:p-8 overflow-auto">
+            <div className="mb-4">
+              <HomeScreenAccess admin />
+            </div>
             <Outlet />
           </main>
         </div>

@@ -1,3 +1,3 @@
 - Checkout rules (prices incl. all size prices, Regina-time store hours, fees) must be identical in validate-checkout and create-payment-intent — drift between them blocked real customers.
 - Driver access goes only through the `get_driver_orders`, `driver_set_order_status` and `driver_set_receipt_amount` database functions; never give the driver role a policy on `orders` — row policies would expose totals and fees.
-- Home-screen installation uses separate storefront and driver manifests selected on initial load and client navigation; keep it manifest-only without app-shell service workers because live orders require fresh online data.
+- Home-screen installation uses separate storefront, driver and admin manifests selected on initial load and client navigation; keep it manifest-only without app-shell service workers because live orders require fresh online data.

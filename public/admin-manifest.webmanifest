@@ -1,0 +1,15 @@
+{
+  "id": "/dashboard",
+  "name": "Deliverr Admin",
+  "short_name": "Admin",
+  "description": "Manage Deliverr orders, stores and customers.",
+  "start_url": "/dashboard",
+  "scope": "/dashboard",
+  "display": "standalone",
+  "theme_color": "#E13B4F",
+  "background_color": "#FFFFFF",
+  "icons": [
+    { "src": "/app-icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
