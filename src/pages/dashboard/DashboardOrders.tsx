@@ -32,6 +32,7 @@ interface Order {
   authorized_amount: number | null;
   estimated_total: number | null;
   final_total: number | null;
+  final_subtotal: number | null;
   stripe_payment_intent_id: string | null;
   delivery_type?: string | null;
   delivery_scheduled_at?: string | null;
@@ -560,9 +561,17 @@ const DashboardOrders = () => {
                         </p>
                       </div>
                       <div className="text-right shrink-0">
+                        <p className="text-[11px] font-medium text-muted-foreground">
+                          {order.payment_status === "captured" ? "Final paid total" : order.final_total != null ? "Final total" : "Estimated total"}
+                        </p>
                         <p className="font-bold text-lg text-foreground">${Number(order.final_total ?? order.total).toFixed(2)}</p>
+                        {order.final_total != null && order.estimated_total != null && (
+                          <p className="text-[11px] text-muted-foreground">
+                            Original estimate ${Number(order.estimated_total).toFixed(2)}
+                          </p>
+                        )}
                         <p className="text-[11px] text-muted-foreground">
-                          Sub ${Number(order.subtotal).toFixed(2)}
+                          Items ${Number(order.final_subtotal ?? order.subtotal).toFixed(2)}
                           {Number(order.delivery_fee) > 0 && (
                             <> · Del ${Number(order.delivery_fee).toFixed(2)}</>
                           )}
@@ -630,6 +639,13 @@ const DashboardOrders = () => {
                         >
                           <DollarSign className="h-3.5 w-3.5 mr-1" />
                           {order.stripe_payment_intent_id ? "Confirm & Capture" : "Set final price"}
+                        </Button>
+                      )}
+
+                      {order.payment_status === "captured" && (
+                        <Button size="sm" variant="outline" className="h-9"
+                          onClick={() => { setConfirmOrderId(order.id); setConfirmOpen(true); }}>
+                          View final price
                         </Button>
                       )}
 

@@ -193,7 +193,7 @@ export function ConfirmFinalPriceDrawer({ orderId, open, onOpenChange, onCapture
         <SheetHeader>
           <SheetTitle>Confirm Final Price</SheetTitle>
           <SheetDescription>
-            Enter the store receipt total (taxes included). Delivery, fees and the tip are added automatically.
+            Enter the item total before tax. Product tax, delivery, fees and the tip are added automatically.
           </SheetDescription>
         </SheetHeader>
 
@@ -218,7 +218,7 @@ export function ConfirmFinalPriceDrawer({ orderId, open, onOpenChange, onCapture
             {/* Receipt entry */}
             <div className="rounded-lg border p-4 space-y-2">
               <Label htmlFor="receipt-total" className="text-sm font-medium">
-                Store receipt total (taxes included)
+                Store item total (before tax)
               </Label>
               <div className="flex items-center gap-2">
                 <span className="text-lg text-muted-foreground">$</span>
@@ -232,10 +232,11 @@ export function ConfirmFinalPriceDrawer({ orderId, open, onOpenChange, onCapture
                   onChange={(e) => setReceipt(e.target.value)}
                   className="h-12 text-lg font-semibold"
                   autoFocus
+                  disabled={order.payment_status === "captured"}
                 />
               </div>
               <p className="text-xs text-muted-foreground">
-                Type exactly what the till receipt says — no need to change taxes.
+                Enter items before tax, not the tax-inclusive receipt total.
               </p>
             </div>
 
@@ -294,7 +295,7 @@ export function ConfirmFinalPriceDrawer({ orderId, open, onOpenChange, onCapture
               )}
               <Separator className="my-2" />
               <div className="flex justify-between font-bold text-base">
-                <span>Total to charge</span>
+                <span>{order.payment_status === "captured" ? "Final paid total" : "Total to charge"}</span>
                 <span className={!isCod && exceedsAuth ? "text-destructive" : "text-foreground"}>
                   ${newTotal.toFixed(2)}
                 </span>
