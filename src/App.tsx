@@ -19,6 +19,7 @@ import PushNotificationsMount from "./components/PushNotificationsMount";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 
 import DomainCanonical from "./components/seo/DomainCanonical";
+import { HomeScreenMetadata } from "./components/HomeScreenAccess";
 
 // Retries a dynamic import once after a hard reload when the chunk is missing
 // (happens when a new deploy invalidates the previously cached chunk names).
@@ -120,6 +121,7 @@ const App = () => (
           <Sonner />
           <BrowserRouter>
             <DomainCanonical />
+            <HomeScreenMetadata />
             <AgeGate />
             <OnboardingGate />
             <PaymentTestModeBanner />

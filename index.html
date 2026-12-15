@@ -15,6 +15,7 @@
     <link rel="icon" href="/favicon.png" type="image/png" sizes="any" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Deliverr" />
@@ -34,6 +35,13 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Deliverr" />
+    <script>
+      // Select the driver app before the browser reads installation metadata.
+      if (location.pathname === "/driver" || location.pathname.startsWith("/driver/")) {
+        document.querySelector('link[rel="manifest"]').setAttribute("href", "/driver-manifest.webmanifest");
+        document.querySelector('meta[name="apple-mobile-web-app-title"]').setAttribute("content", "Deliverr Driver");
+      }
+    </script>
 
     <script type="application/ld+json">
     {

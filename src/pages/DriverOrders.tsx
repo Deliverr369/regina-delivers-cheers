@@ -12,6 +12,7 @@ import {
   PackageCheck, LogOut, RefreshCw, CalendarClock, StickyNote, Banknote, CreditCard,
 } from "lucide-react";
 import logo from "@/assets/deliverr-logo.png";
+import HomeScreenAccess from "@/components/HomeScreenAccess";
 
 interface DriverItem {
   name: string;
@@ -134,6 +135,7 @@ const DriverSignIn = () => {
         <Button type="submit" className="w-full h-11" disabled={busy}>
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Sign in"}
         </Button>
+        <HomeScreenAccess driver />
       </form>
     </div>
   );
@@ -202,6 +204,7 @@ const DriverOrders = () => {
       </header>
 
       <main className="mx-auto max-w-2xl p-4 space-y-4">
+        <HomeScreenAccess driver />
         <h1 className="font-display text-xl font-bold text-foreground">
           Current orders{!denied && !ordersQuery.isLoading ? ` (${orders.length})` : ""}
         </h1>

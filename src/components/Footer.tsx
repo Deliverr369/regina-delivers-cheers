@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Facebook, Twitter, Linkedin, Instagram, Heart, Phone, Mail, Apple, Smartphone, MapPin, Sparkles, ArrowRight } from "lucide-react";
+import { Facebook, Twitter, Linkedin, Instagram, Heart, Phone, Mail, MapPin, Sparkles, ArrowRight } from "lucide-react";
 import { CONTACT, telHref, mailHref } from "@/config/contact";
+import HomeScreenAccess from "@/components/HomeScreenAccess";
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -163,27 +164,8 @@ const Footer = () => {
               <span className="h-1 w-6 rounded-full bg-gradient-to-r from-primary to-primary/40" />
               Get the App
             </h4>
-            <div className="grid grid-cols-2 md:grid-cols-1 gap-2.5 sm:gap-3 mb-6 sm:mb-7">
-              <a
-                href="#"
-                className="group flex items-center gap-2.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-foreground text-background hover:shadow-lg active:scale-95 md:hover:-translate-y-0.5 transition-all"
-              >
-                <Apple className="h-6 w-6 sm:h-7 sm:w-7 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                <div className="leading-tight min-w-0">
-                  <div className="text-[9px] sm:text-[10px] opacity-75">Download on the</div>
-                  <div className="text-xs sm:text-sm font-bold">App Store</div>
-                </div>
-              </a>
-              <a
-                href="#"
-                className="group flex items-center gap-2.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-foreground text-background hover:shadow-lg active:scale-95 md:hover:-translate-y-0.5 transition-all"
-              >
-                <Smartphone className="h-6 w-6 sm:h-7 sm:w-7 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                <div className="leading-tight min-w-0">
-                  <div className="text-[9px] sm:text-[10px] opacity-75">Get it on</div>
-                  <div className="text-xs sm:text-sm font-bold">Google Play</div>
-                </div>
-              </a>
+            <div className="mb-6 sm:mb-7">
+              <HomeScreenAccess />
             </div>
 
             <h5 className="font-display font-bold text-xs uppercase tracking-wider text-muted-foreground mb-3">
