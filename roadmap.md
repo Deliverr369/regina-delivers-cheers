@@ -41,3 +41,4 @@
 - [x] Driver page (2026-12-14): /driver with its own sign-in, current orders only, no prices except Pay at the door amount; driver can mark on the way/delivered and enter the purchase amount; Dashboard → Drivers creates driver logins.
 - [x] Owner new-order text now reads only: Alert / Address / Items / Amount (requested 2026-12-15)
 - [ ] Google Ads: connect account, then set up Regina liquor-delivery Search campaign (budget pending owner answer)
+- [x] Customer name and phone list from all orders up to Dec 26 (shared in chat 2026-12-18)
